@@ -1,0 +1,9 @@
+.lake
+/build
+/lake-packages
+/.cache
+/.vs_code
+.DS_Store
+*.olean
+*.ilean
+*.trace
