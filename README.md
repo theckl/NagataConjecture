@@ -1,13 +1,5 @@
 # NagataConjecture
 
-## GitHub configuration
+On October 6th, 2026, Open AI published a [natural-language proof of Nagata's Conjecture](https://github.com/openai/math/blob/main/preprints/Nagatas-Conjecture-for-Plane-Curves-September-23-2026/main.pdf) (dated on September 23rd), accompanied by a [Lean formalization](https://github.com/openai/math/tree/main/lean/OAI/AlgebraicGeometry/PlaneCurves). The proof was studied and judged to be correct independently by [Tevelev](https://arxiv.org/abs/2610.30050), [Bruce](https://arxiv.org/abs/2610.41931) and [Eckl](https://arxiv.org/abs/2612.02169), but its write up was considered to lack quality, and the Lean formalization, while compiling and with a Lean declaration of the Conjecture that can be checked by hand to correspond to the informal statement, is even worse in meeting the standards set for useful and reuseable code, for example by the [Mathlib community](https://mathlib.org/contribute/values.html) or [here](https://xenaproject.wordpress.com/2026/10/16/how-to-formalize-all-of-mathematics/).
 
-To set up your new GitHub repository, follow these steps:
-
-* Under your repository name, click **Settings**.
-* In the **Actions** section of the sidebar, click "General".
-* Check the box **Allow GitHub Actions to create and approve pull requests**.
-* Click the **Pages** section of the settings sidebar.
-* In the **Source** dropdown menu, select "GitHub Actions".
-
-After following the steps above, you can remove this section from the README file.
+The aim of this project is to provide a high-quality Lean formalization of a proof of Nagata's Conjecture based on Open AI's proof, but also incorporating some improvements both in the informal proof and the way to formalize it. When completed, the repository can be used for comparisons of Lean formalization quality, in particular of purely AI generated code, but also as a base to formalize consequences of the proof methods for results related to Nagata's Conjecture.
