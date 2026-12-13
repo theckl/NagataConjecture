@@ -1,8 +1,6 @@
-import Mathlib.CategoryTheory.Limits.Constructions.Over.Products
 import Mathlib.AlgebraicGeometry.Over
 import Mathlib.AlgebraicGeometry.AlgClosed.Basic
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Scheme
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
+import Scheme.Power
 
 /-!
 
@@ -29,28 +27,20 @@ abbrev RationalPoint : Type u :=
 /- Tuples of `K`-rational points. -/
 def RatPointTuple (r : ℕ) := Fin r → RationalPoint K X
 
-def areDistinct {r : ℕ} (x : RatPointTuple K X r) :=
-  Function.Injective x
-
-lemma areDistinctPoints {r : ℕ} (x : RatPointTuple K X r) (i j : Fin r)
-    (inj : areDistinct K X x) : i ≠ j → x i ≠ x j :=
-  Function.Injective.ne inj
-
 /- A countable set of Zariski-closed subsets of a `K`-scheme `X`. -/
 def VeryGeneralLocus := ℕ → TopologicalSpace.Closeds X
-
-/-
-The `r`-fold product of a `K`-scheme `X` with itself. It's not the
-natural place to include it; (maybe) should be added to
-[Mathlib.AlgebraicGeometry.Over]
--/
-noncomputable def powerProduct (r : ℕ) : Over (Spec ↧K) :=
-  ∏ᶜ fun _ : Fin r => Over.mk (X ↘ (Spec ↧K))
 
 end
 
 section
 variable {K : Type u} [Field K] {X : Scheme.{u}} [X.Over (Spec ↧K)]
+
+def areDistinct {r : ℕ} (x : RatPointTuple K X r) :=
+  Function.Injective x
+
+lemma areDistinctPoints {r : ℕ} (x : RatPointTuple K X r) (i j : Fin r)
+    (inj : areDistinct x) : i ≠ j → x i ≠ x j :=
+  Function.Injective.ne inj
 
 noncomputable def RatPointHom (x : RationalPoint K X) :
     Spec ↧K ⟶ X :=
@@ -95,24 +85,10 @@ general if the corresponding `K`-rational point on the `r`-fold
 product of `X` is very general.
 -/
 noncomputable def ratPointOfRatPointTuple {r : ℕ} :
-    RatPointTuple K X r → RationalPoint K (powerProduct K X r).left :=
+    RatPointTuple K X r →
+    RationalPoint K (Scheme.PowerOver X (Spec ↧K) r).left :=
   fun x => Pi.lift x
 
 end
-
-/-
-We want to define the projective plane over a field `K` as a scheme.
-[Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous],
-`MvPolynomial.weightedGradedAlgebra` constructs K[X_0, X_1, X_2] as
-a `GradedAlgebra`,
--/
-section
-variable (K : Type u) [Field K]
-
-noncomputable def projectivePlane : Scheme :=
-  @Proj _ _ _ _ _ _ (@MvPolynomial.gradedAlgebra (Fin 3) K _)
-
-end
-
 
 end AlgebraicGeometry
