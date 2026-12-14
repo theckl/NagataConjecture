@@ -16,7 +16,11 @@ universe u
 section
 variable (R : CommRingCat.{u})
 
-/- Should be in [Mathlib.RingTheory.MvPolynomial.Homogeneous]. -/
+/-
+Should be in [Mathlib.RingTheory.MvPolynomial.Homogeneous].
+It does not block, or get blocked by other instances of
+gradings, as the standard grading is part of the definition.
+-/
 noncomputable instance instGradedPolynomialRing {σ : Type*} :
     GradedRing (MvPolynomial.homogeneousSubmodule σ R) :=
   MvPolynomial.gradedAlgebra
