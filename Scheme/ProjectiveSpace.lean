@@ -1,11 +1,15 @@
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
-import Mathlib.AlgebraicGeometry.Over
+module
+
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
+public import Mathlib.AlgebraicGeometry.Over
 
 /-!
 Definition of `n`-dimensional projective space over
 commutative ring `R`
 -/
+
+@[expose] public section
 
 namespace AlgebraicGeometry
 

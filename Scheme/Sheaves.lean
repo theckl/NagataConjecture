@@ -1,5 +1,7 @@
-import Mathlib.CategoryTheory.Sites.Sheafification
-import Mathlib.AlgebraicGeometry.Modules.Sheaf
+module
+
+public import Mathlib.CategoryTheory.Sites.Sheafification
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 
 /-!
 
@@ -7,6 +9,8 @@ import Mathlib.AlgebraicGeometry.Modules.Sheaf
 # over schemes
 
 -/
+
+@[expose] public section
 
 namespace AlgebraicGeometry
 
@@ -16,12 +20,12 @@ universe u
 Should be in [Mathlib.AlgebraicGeometry.Modules.Sheaf],
 where it plays an important role.
 -/
-noncomputable def structureSheafOfModules (X : Scheme.{u}) :
+noncomputable def unitSheafOfModules (X : Scheme.{u}) :
     X.Modules :=
   SheafOfModules.unit X.ringCatSheaf
 
 def SheafOfFractionRings (X : Scheme.{u}) :
-    TopCat.Sheaf RingCat ↑X.toPresheafedSpace := by
+    TopCat.Sheaf CommRingCat ↑X.toPresheafedSpace := by
   sorry
 
 end AlgebraicGeometry

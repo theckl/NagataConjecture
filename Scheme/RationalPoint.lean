@@ -1,6 +1,8 @@
-import Mathlib.AlgebraicGeometry.Over
-import Mathlib.AlgebraicGeometry.AlgClosed.Basic
-import Scheme.Power
+module
+
+public import Mathlib.AlgebraicGeometry.Over
+public import Mathlib.AlgebraicGeometry.AlgClosed.Basic
+public import Scheme.Power
 
 /-!
 
@@ -11,6 +13,8 @@ for `K`-rational points. The existence of a very general locus,
 implicit in natural language usage, must be made explicit.
 
 -/
+
+@[expose] public section
 
 namespace AlgebraicGeometry
 

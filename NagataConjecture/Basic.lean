@@ -3,10 +3,11 @@ Copyright (c) 2026 Thomas Eckl. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Thomas Eckl
 -/
+module
 
-import Mathlib.Basic.Complex.Basic
-import Scheme.ProjectiveSpace
-import Scheme.RationalPoint
+public import Mathlib.Basic.Complex.Basic
+public import Scheme.ProjectiveSpace
+public import Scheme.RationalPoint
 
 /-!
 
@@ -15,6 +16,8 @@ import Scheme.RationalPoint
 We state Nagata's Conjecture.
 
 -/
+
+@[expose] public section
 
 namespace AlgebraicGeometry
 

@@ -1,9 +1,13 @@
-import Mathlib.AlgebraicGeometry.Limits
-import Mathlib.AlgebraicGeometry.Over
+module
+
+public import Mathlib.AlgebraicGeometry.Limits
+public import Mathlib.AlgebraicGeometry.Over
 
 /-!
 Definition of powers of a scheme `X` over a base `Y`
 -/
+
+@[expose] public section
 
 namespace AlgebraicGeometry
 

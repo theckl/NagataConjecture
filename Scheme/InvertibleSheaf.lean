@@ -1,10 +1,14 @@
-import Scheme.Sheaves
+module
+
+public import Scheme.Sheaves
 
 /-!
 
 # Invertible sheaves over schemes
 
 -/
+
+@[expose] public section
 
 namespace AlgebraicGeometry
 

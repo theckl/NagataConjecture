@@ -24,6 +24,9 @@ name = "NagataConjecture"
 [[lean_lib]]
 name = "Scheme"
 
+[[lean_lib]]
+name = "Topology"
+
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
