@@ -3,6 +3,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Filtered
 public import Mathlib.CategoryTheory.Limits.Preserves.Filtered
 
+import Batteries.Tactic.Instances
+
 /-!
 # Stacks 007M — types of algebraic structure
 
@@ -22,7 +24,7 @@ of AxiomMath.
 
 @[expose] public section
 
-open CategoryTheory
+open CategoryTheory CategoryTheory.Limits
 
 universe v u
 
@@ -33,34 +35,28 @@ universe v u
 (small) limits, preserves filtered colimits, and reflects isomorphisms.
 
 The objects of `C` live in universe `u` and its homs in universe `v`, and the target is
-`Type v` so that the two size conditions are indexed by the same universe — see the module
-docstring. -/
-structure AlgebraicStructureType where
-  /-- The underlying category. -/
-  C : Type u
-  /-- The category structure on `C`. -/
-  [inst_cat : Category.{v} C]
-  /-- The "forgetful" functor `F : C ⥤ Type v`. -/
+`Type v` so that the two size conditions are indexed by the same universe. -/
+class AlgebraicStructureType (C : Type u) [Category.{v} C]
+  where
   F : C ⥤ Type v
-  /-- The functor `F` is faithful. -/
-  [faithful : F.Faithful]
+  /-- The forgetful functor `F` is faithful. -/
+  faithful : F.Faithful
   /-- The category `C` has all (small) limits. -/
-  [has_limits : Limits.HasLimits C]
-  /-- The functor `F` preserves limits. -/
-  [preserves_limits : Limits.PreservesLimits F]
-  /-- The category `C` has filtered colimits. -/
-  [has_filtered_colimits : Limits.HasFilteredColimits C]
-  /-- The functor `F` preserves filtered colimits. -/
-  [preserves_filtered_colimits : Limits.PreservesFilteredColimits F]
-  /-- The functor `F` reflects isomorphisms. -/
-  [reflects_iso : F.ReflectsIsomorphisms]
+  hasLimits : HasLimitsOfSize.{v, v} C
+  /-- The forgetful functor `F` preserves all (small) limits. -/
+  preservesLimits : PreservesLimitsOfSize.{v, v} F
+  /-- The category `C` has all (small) filtered colimits. -/
+  hasFilteredColimits : HasFilteredColimitsOfSize.{v, v} C
+  /-- The forgetful functor `F` preserves all filtered colimits. -/
+  preservesFilteredColimits : PreservesFilteredColimits F
+  /-- The forgetful functor `F` reflects isomorphisms. -/
+  reflectsIsomorphisms : F.ReflectsIsomorphisms
 
-attribute [instance] AlgebraicStructureType.inst_cat
-  AlgebraicStructureType.faithful
-  AlgebraicStructureType.has_limits
-  AlgebraicStructureType.preserves_limits
-  AlgebraicStructureType.has_filtered_colimits
-  AlgebraicStructureType.preserves_filtered_colimits
-  AlgebraicStructureType.reflects_iso
+attribute [instance] AlgebraicStructureType.faithful
+  AlgebraicStructureType.hasLimits
+  AlgebraicStructureType.preservesLimits
+  AlgebraicStructureType.hasFilteredColimits
+  AlgebraicStructureType.preservesFilteredColimits
+  AlgebraicStructureType.reflectsIsomorphisms
 
 end
