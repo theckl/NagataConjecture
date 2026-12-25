@@ -3,6 +3,7 @@ module
 public import Mathlib.CategoryTheory.Sites.LeftExact
 public import Mathlib.CategoryTheory.Sites.PreservesSheafification
 public import Mathlib.CategoryTheory.Sites.Spaces
+public import Mathlib.Topology.Sheaves.Sheafify
 public import Topology.Sheaves.AlgebraicStructures.Def
 
 /-!
@@ -20,7 +21,7 @@ This is taken and adapted from Axiom's [StacksFrontier.Topology.Sheaves.Sheafify
 
 @[expose] public section
 
-open CategoryTheory Limits TopologicalSpace
+open TopCat CategoryTheory Limits TopologicalSpace
 
 universe u
 
@@ -82,11 +83,11 @@ instance (X : TopCat.{u}) :
   exact inferInstance
 
 @[reducible]
-noncomputable def presheafToSheaf_obj {X : TopCat.{u}} (P : (Opens X)ᵒᵖ ⥤ C) :
+noncomputable def presheafToSheaf_obj {X : TopCat.{u}} (P : Presheaf C X) :
     Sheaf (Opens.grothendieckTopology X) C :=
   (presheafToSheaf (Opens.grothendieckTopology X) C).obj P
 
-noncomputable def sheafifyForgetIso {X : TopCat.{u}} (P : (Opens X)ᵒᵖ ⥤ C) :
+noncomputable def sheafifyForgetIso {X : TopCat.{u}} (P : Presheaf C X) :
     sheafify (Opens.grothendieckTopology X) (P ⋙ F) ≅
     (presheafToSheaf_obj C P).obj ⋙ F := by
   let := homFunLike C
@@ -98,7 +99,7 @@ noncomputable def sheafifyForgetIso {X : TopCat.{u}} (P : (Opens X)ᵒᵖ ⥤ C)
   set J := Opens.grothendieckTopology X with hJ
   exact sheafifyComposeIso J F P
 
-theorem sheafifyForgetIso_fac {X : TopCat.{u}} (P : (Opens X)ᵒᵖ ⥤ C) :
+theorem sheafifyForgetIso_fac {X : TopCat.{u}} (P : Presheaf C X) :
     toSheafify (Opens.grothendieckTopology X) (P ⋙ F) ≫
                                   (sheafifyForgetIso C P).hom =
       Functor.whiskerRight (toSheafify _ P) F := by
@@ -111,7 +112,7 @@ theorem sheafifyForgetIso_fac {X : TopCat.{u}} (P : (Opens X)ᵒᵖ ⥤ C) :
   set J := Opens.grothendieckTopology X with hJ
   exact sheafComposeIso_hom_fac J F P
 
-theorem sheafifyUniv {X : TopCat.{u}} (P : (Opens X)ᵒᵖ ⥤ C) :
+theorem sheafifyUniv {X : TopCat.{u}} (P : Presheaf C X) :
     ∀ (G : Sheaf (Opens.grothendieckTopology X) C) (ψ : P ⟶ G.obj),
         ∃! χ : (presheafToSheaf_obj _ P) ⟶ G,
           (toSheafify _ P) ≫ χ.hom = ψ := by
